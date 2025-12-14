@@ -1,0 +1,172 @@
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: black;
+}
+
+.neon-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 20px;
+}
+
+.neon {
+  position: relative;
+  overflow: hidden;
+  filter: brightness(200%);
+}
+
+.text {
+  background-color: black;
+  color: white;
+  font-size: 48px;
+  font-weight: bold;
+  font-family: sans-serif;
+  text-transform: uppercase;
+  position: relative;
+  user-select: none;
+  padding-inline: 10px;
+}
+
+.text::before {
+  content: attr(data-text);
+  position: absolute;
+  color: white;
+  filter: blur(0.02em);
+  mix-blend-mode: difference;
+}
+
+.gradient {
+  position: absolute;
+  background: linear-gradient(45deg, red, gold, lightgreen, gold, red);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  mix-blend-mode: multiply;
+}
+
+.spotlight {
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, white, transparent 25%) center / 25% 25%,
+    radial-gradient(circle, white, black 25%) center / 12.5% 12.5%;
+  animation: light 10s linear infinite;
+  mix-blend-mode: color-dodge;
+}
+
+@keyframes light {
+  to {
+    transform: translate(50%, 50%);
+  }
+}
+
+.container {
+  width: 1200px;
+}
+
+.row-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+#searchInput {
+  width: 100%;
+  font-size: 16px;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: 2px solid gold;
+  border-radius: 5px;
+}
+
+#searchInput:focus {
+  outline: none;
+  border: 2px solid gold;
+}
+
+#clearAll {
+  width: 180px;
+  padding: 10px;
+  font-size: 16px;
+  background: #ff0000a0;
+  color: white;
+  border: 2px solid gold;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#tableContainer {
+  width: 100%;
+  max-width: 1200px;
+}
+
+#fileTable {
+  width: 100%;
+  max-width: 1200px;
+}
+
+#clearAll:hover {
+  background: red;
+}
+
+.delete-btn {
+  background: #ff0000a0;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: red;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 16px;
+  font-family: sans-serif;
+  min-width: 400px;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  color: white;
+  font-family: sans-serif;
+}
+
+th {
+  color: gold;
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+a {
+  color: white;
+  /* text-decoration: none; */
+  transition: color 0.3s ease;
+  font-family: sans-serif;
+  font-size: 14px;
+  display: inline-block;
+  margin-top: 10px;
+}
